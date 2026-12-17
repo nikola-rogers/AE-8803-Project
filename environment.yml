@@ -1,0 +1,18 @@
+name: amr_final
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - ipykernel
+  - jupyter
+  - numpy==1.26.4
+  - scipy==1.10.1
+  - matplotlib
+  - matplotlib-inline<0.2
+  - cvxopt
+  - pyqt
+  - pytest
+  - scikit-learn
+  - pip:
+      - casadi
