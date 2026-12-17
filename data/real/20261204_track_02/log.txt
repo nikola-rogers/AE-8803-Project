@@ -1,0 +1,13 @@
+/usr/local/lib/python3.10/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[INFO] [1796671422.145510835] [robotarium]: Initializing 1 robots to initial conditions...
+[INFO] [1796671431.992916733] [robotarium]: At initial conditions... Starting Experiment
+[INFO] [1796671432.503550036] [robotarium]: Starting Experiment
+= Delayed forward-only tracking experiment =
+CONFIG_JSON {"script": "tracking", "robots": [{"slot": 1, "kind": "figure8", "speed": "fast"}], "schedule": ["nominal"], "schedule_run": ["nominal"], "controller_description": "nominal MPC with a fixed command queue", "warmup_s": 10.0, "laps_per_segment": 2, "ref_names": ["fig8_a0.75_b0.30_v0.13"], "seg_len": [1930], "n_steps": 2240, "est_duration_s": 73.9, "dt": 0.033, "local_sim": false, "backend": "sqp", "use_barrier": true, "horizon": 15, "delay_steps": 6, "optimized_horizon": 9, "mpc": {"qf_scale": 1.0, "forward_speed_max": 0.18}}
+[step 500/2240]
+[step 1000/2240]
+[step 1500/2240]
+[step 2000/2240]
+steps=2240 saved=['cmd', 'cmd_raw', 'mode', 'poses', 'ref_x', 'solve_ms', 'solve_ok', 't_wall', 'transient', 'config']
+EXPERIMENT COMPLETE

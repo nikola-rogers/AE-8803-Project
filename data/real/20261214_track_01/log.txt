@@ -1,0 +1,23 @@
+/usr/local/lib/python3.10/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[INFO] [1797265387.937384011] [robotarium]: Initializing 3 robots to initial conditions...
+[INFO] [1797265407.532013565] [robotarium]: At initial conditions... Starting Experiment
+[INFO] [1797265408.040441954] [robotarium]: Starting Experiment
+= Tracking experiment =
+CONFIG_JSON {"robots": [{"slot": 0, "kind": "circle", "speed": "mid"}, {"slot": 1, "kind": "circle", "speed": "fast"}, {"slot": 2, "kind": "figure8", "speed": "fast"}], "schedule": ["nominal", "nn", "nominal"], "laps_per_segment": 2, "warmup_s": 10.0, "warmup_controller": "nominal", "settle_s": 2.0, "horizon": 15, "delay_steps": 4, "command_history": 6, "mpc": {"qf_scale": 1.0, "forward_speed_max": 0.18}, "backend": "sqp", "use_barrier": true, "compact_log": true, "filter_repeated_poses": true, "wheel_speed_margin": 1e-06, "local_sim": false, "residual_model_sha256": {"nn": "b769734f6a77acdf8968bd58f139a1e7817497b70b092713cc5952acd73cad08"}, "dt": 0.033, "script": "tracking", "schedule_run": ["nominal", "nn", "nominal"], "skipped": [], "ref_names": ["circle_r0.30_v0.11", "circle_r0.30_v0.15", "fig8_a0.75_b0.30_v0.13"], "seg_len": [1040, 762, 1930], "n_steps": 6098, "est_duration_s": 201.2, "optimized_horizon": 11}
+[step     0/6098] modes=['nominal', 'nominal', 'nominal'] solve_ms(avg)=1.2 elapsed=0.0s
+[step   500/6098] modes=['nominal', 'nominal', 'nominal'] solve_ms(avg)=1.3 elapsed=16.7s
+[step  1000/6098] modes=['nominal', 'nominal', 'nominal'] solve_ms(avg)=1.3 elapsed=33.4s
+[step  1500/6098] modes=['nn', 'nn', 'nominal'] solve_ms(avg)=1.6 elapsed=50.0s
+[step  2000/6098] modes=['nn', 'nominal', 'nominal'] solve_ms(avg)=1.7 elapsed=66.7s
+[step  2500/6098] modes=['nominal', 'nominal', 'nn'] solve_ms(avg)=1.6 elapsed=83.4s
+[step  3000/6098] modes=['nominal', 'stopped', 'nn'] solve_ms(avg)=1.7 elapsed=100.0s
+[step  3500/6098] modes=['stopped', 'stopped', 'nn'] solve_ms(avg)=1.8 elapsed=116.7s
+[step  4000/6098] modes=['stopped', 'stopped', 'nn'] solve_ms(avg)=2.2 elapsed=133.4s
+[step  4500/6098] modes=['stopped', 'stopped', 'nominal'] solve_ms(avg)=1.7 elapsed=150.0s
+[step  5000/6098] modes=['stopped', 'stopped', 'nominal'] solve_ms(avg)=1.5 elapsed=166.7s
+[step  5500/6098] modes=['stopped', 'stopped', 'nominal'] solve_ms(avg)=1.4 elapsed=183.4s
+[step  6000/6098] modes=['stopped', 'stopped', 'nominal'] solve_ms(avg)=1.5 elapsed=200.0s
+
+= EXPERIMENT COMPLETE =
+steps=6098 wall=203.3s saved=['cmd', 'cmd_raw', 'mode', 'poses', 'ref_x', 'solve_ms', 'solve_ok', 't_wall', 'transient', 'config']

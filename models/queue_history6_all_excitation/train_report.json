@@ -1,0 +1,47 @@
+{
+  "runs": [
+    "data/real/20261130_excitation_01",
+    "data/real/20261202_excitation_01",
+    "data/real/20261202_excitation_02",
+    "data/real/20261210_excitation_01",
+    "data/real/20261210_excitation_02",
+    "data/real/20261210_excitation_03",
+    "data/real/20261210_excitation_04"
+  ],
+  "val_runs": [
+    "data/real/20261210_excitation_04"
+  ],
+  "n_train": 87453,
+  "n_val": 10245,
+  "targets": [
+    "r_forward",
+    "r_lateral",
+    "r_heading"
+  ],
+  "delay_steps": 6,
+  "command_history": 6,
+  "created": "2026-12-10 13:45",
+  "models": {
+    "nominal": {
+      "val_rmse": [
+        0.0250166236794847,
+        0.0047801445853816755,
+        0.17504800760125144
+      ]
+    },
+    "nn": {
+      "val_rmse": [
+        0.021785167984290674,
+        0.004404115970801556,
+        0.09977438877348302
+      ],
+      "val_r2": [
+        0.24095947927543782,
+        -0.07639379752226905,
+        0.674404280780192
+      ],
+      "path": "models/queue_history6_all_excitation/nn.npz",
+      "refit_on_all": true
+    }
+  }
+}

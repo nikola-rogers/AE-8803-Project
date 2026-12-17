@@ -1,0 +1,485 @@
+{
+  "model": "models/queue_history6_tracking_only/nn.npz",
+  "sha256": "4e241dd8c7d6903d81ee3fd537c70a8e574c7ac4afa3e63fb5de2cf678dfc7db",
+  "samples": 14550,
+  "seed": 0,
+  "hidden_layers": [
+    32,
+    32
+  ],
+  "targets": [
+    "r_forward",
+    "r_lateral",
+    "r_heading"
+  ],
+  "delay_steps": 6,
+  "command_history": 6,
+  "model_step_s": 0.033,
+  "selection": {
+    "weighting": "uniform by sample",
+    "timing_relative_tolerance": 0.25,
+    "command_modification_tolerance": 0.0001,
+    "tracking_transients_included": true,
+    "stopped_rows_excluded": true,
+    "gp_exclusion": "any robot, step k-12 through k+1 inclusive",
+    "legacy_logs": "Robotarium server startup confirmed hardware despite local_sim metadata. The log without cmd_raw uses the recorded sent commands."
+  },
+  "sources": [
+    {
+      "run": "data/real/20261202_track_01",
+      "samples": 4428,
+      "samples_by_robot": [
+        1041,
+        844,
+        2543
+      ],
+      "gp_active_timesteps": 3098,
+      "valid_rows_overlapping_gp": 132,
+      "cmd_raw_available": false,
+      "reported_local_sim": true
+    },
+    {
+      "run": "data/real/20261204_track_01",
+      "samples": 1309,
+      "samples_by_robot": [
+        424,
+        194,
+        691
+      ],
+      "gp_active_timesteps": 3098,
+      "valid_rows_overlapping_gp": 1,
+      "cmd_raw_available": true,
+      "reported_local_sim": true
+    },
+    {
+      "run": "data/real/20261204_track_02",
+      "samples": 2005,
+      "samples_by_robot": [
+        2005
+      ],
+      "gp_active_timesteps": 0,
+      "valid_rows_overlapping_gp": 0,
+      "cmd_raw_available": true,
+      "reported_local_sim": false
+    },
+    {
+      "run": "data/real/20261205_track_01",
+      "samples": 6808,
+      "samples_by_robot": [
+        1242,
+        957,
+        4609
+      ],
+      "gp_active_timesteps": 3098,
+      "valid_rows_overlapping_gp": 3,
+      "cmd_raw_available": true,
+      "reported_local_sim": false
+    }
+  ],
+  "validation": {
+    "20261204_track_02": {
+      "train_samples": 12545,
+      "paths": {
+        "fast_figure8": {
+          "robot": 0,
+          "scores": {
+            "nominal": {
+              "samples": 1807,
+              "replay_starts": 418,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.9516345397961745,
+              "predicted_forward_residual_mm_s": 0.0,
+              "mean_signed_forward_error_mm_s": -0.9516345397961745,
+              "one_step_residual_rmse": [
+                0.03591643726576229,
+                0.0048115735365353565,
+                0.11987542354405142
+              ],
+              "position_rmse_mm": [
+                1.1506479655384818,
+                1.651808286845208,
+                2.0280418899780925
+              ],
+              "heading_rmse_deg": [
+                0.22775397193833327,
+                0.48427872419240897,
+                0.6902630239757293
+              ]
+            },
+            "excitation_nn": {
+              "samples": 1807,
+              "replay_starts": 418,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.9516345397961745,
+              "predicted_forward_residual_mm_s": -9.892499180308265,
+              "mean_signed_forward_error_mm_s": -10.844133720104441,
+              "one_step_residual_rmse": [
+                0.03396274375044323,
+                0.004569590091512397,
+                0.12151307540270084
+              ],
+              "position_rmse_mm": [
+                1.0931882401901172,
+                2.6260376345721346,
+                5.374877884040239
+              ],
+              "heading_rmse_deg": [
+                0.22707994410734927,
+                0.6693509370806966,
+                1.2076863877558652
+              ]
+            },
+            "tracking_nn": {
+              "samples": 1807,
+              "replay_starts": 418,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.9516345397961745,
+              "predicted_forward_residual_mm_s": 0.4570271068401801,
+              "mean_signed_forward_error_mm_s": -0.49460743295599474,
+              "one_step_residual_rmse": [
+                0.03130592387256116,
+                0.004579614077119174,
+                0.12561512616941067
+              ],
+              "position_rmse_mm": [
+                1.0226693766879287,
+                1.5069781800948292,
+                2.399933489312201
+              ],
+              "heading_rmse_deg": [
+                0.22373295276358568,
+                1.0016315145377765,
+                2.653338518074158
+              ]
+            },
+            "combined_nn": {
+              "mean_signed_forward_error_mm_s": -6.965764548762156,
+              "one_step_residual_rmse": [
+                0.03268851751303827,
+                0.004586934332742208,
+                0.12223911376842299
+              ],
+              "replay_starts": 418,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "position_rmse_mm": [
+                1.0513238470160735,
+                2.1261761968350643,
+                3.9910979544719423
+              ],
+              "heading_rmse_deg": [
+                0.2242449150394442,
+                0.7325061354464258,
+                1.1797210874329478
+              ]
+            }
+          }
+        }
+      }
+    },
+    "20261205_track_01": {
+      "train_samples": 7742,
+      "paths": {
+        "mid_circle": {
+          "robot": 0,
+          "scores": {
+            "nominal": {
+              "samples": 933,
+              "replay_starts": 213,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.9222873126009036,
+              "predicted_forward_residual_mm_s": 0.0,
+              "mean_signed_forward_error_mm_s": -0.9222873126009036,
+              "one_step_residual_rmse": [
+                0.03138097614240485,
+                0.00516908641989091,
+                0.1133212827943084
+              ],
+              "position_rmse_mm": [
+                1.0499247438066364,
+                1.7544164643130702,
+                2.2125061794211573
+              ],
+              "heading_rmse_deg": [
+                0.21847670629320157,
+                0.4156071105801101,
+                0.46071969577699606
+              ]
+            },
+            "excitation_nn": {
+              "samples": 933,
+              "replay_starts": 213,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.9222873126009036,
+              "predicted_forward_residual_mm_s": -2.553635380792485,
+              "mean_signed_forward_error_mm_s": -3.475922693393389,
+              "one_step_residual_rmse": [
+                0.02747819109918302,
+                0.004644246172158817,
+                0.10858128614978813
+              ],
+              "position_rmse_mm": [
+                0.8274252499654391,
+                1.6806837471949725,
+                2.55280256175141
+              ],
+              "heading_rmse_deg": [
+                0.18882137803965676,
+                0.5679924427403562,
+                1.1968787179977254
+              ]
+            },
+            "tracking_nn": {
+              "samples": 933,
+              "replay_starts": 213,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.9222873126009036,
+              "predicted_forward_residual_mm_s": 8.684325668721929,
+              "mean_signed_forward_error_mm_s": 7.762038356121024,
+              "one_step_residual_rmse": [
+                0.02821511147297983,
+                0.005239486078490053,
+                0.11784268484087486
+              ],
+              "position_rmse_mm": [
+                0.8735725749649825,
+                1.8932038364170445,
+                2.9429307629904007
+              ],
+              "heading_rmse_deg": [
+                0.2192711212315174,
+                1.432309157275575,
+                4.667998278536391
+              ]
+            }
+          }
+        },
+        "fast_circle": {
+          "robot": 1,
+          "scores": {
+            "nominal": {
+              "samples": 648,
+              "replay_starts": 145,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": -30.126955558468037,
+              "predicted_forward_residual_mm_s": 0.0,
+              "mean_signed_forward_error_mm_s": 30.126955558468037,
+              "one_step_residual_rmse": [
+                0.06553842394378402,
+                0.005231535138739319,
+                1.1417447942839667
+              ],
+              "position_rmse_mm": [
+                2.251744499077381,
+                6.867163535286788,
+                17.64775932366069
+              ],
+              "heading_rmse_deg": [
+                2.186515667263568,
+                7.152229859534463,
+                16.7224377865713
+              ]
+            },
+            "excitation_nn": {
+              "samples": 648,
+              "replay_starts": 145,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": -30.126955558468037,
+              "predicted_forward_residual_mm_s": -21.079916246509253,
+              "mean_signed_forward_error_mm_s": 9.047039311958782,
+              "one_step_residual_rmse": [
+                0.041364390827715654,
+                0.005537612605818414,
+                0.5776577527041308
+              ],
+              "position_rmse_mm": [
+                1.4074507672883732,
+                4.016682440425891,
+                11.10587082347658
+              ],
+              "heading_rmse_deg": [
+                1.065458058152275,
+                5.812049669693324,
+                14.927410989465344
+              ]
+            },
+            "tracking_nn": {
+              "samples": 648,
+              "replay_starts": 145,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": -30.126955558468037,
+              "predicted_forward_residual_mm_s": 27.66968094496566,
+              "mean_signed_forward_error_mm_s": 57.79663650343368,
+              "one_step_residual_rmse": [
+                0.06948137401581748,
+                0.005447963038912431,
+                0.8459296597797957
+              ],
+              "position_rmse_mm": [
+                2.1869621233995202,
+                8.109336696093484,
+                19.89971395049977
+              ],
+              "heading_rmse_deg": [
+                1.587955634144558,
+                5.413254376568749,
+                12.052176044338507
+              ]
+            }
+          }
+        },
+        "fast_figure8": {
+          "robot": 2,
+          "scores": {
+            "nominal": {
+              "samples": 4195,
+              "replay_starts": 979,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.44498200963118656,
+              "predicted_forward_residual_mm_s": 0.0,
+              "mean_signed_forward_error_mm_s": -0.44498200963118656,
+              "one_step_residual_rmse": [
+                0.03720582789266253,
+                0.004587087002884221,
+                0.16356635861013824
+              ],
+              "position_rmse_mm": [
+                1.2247060596092032,
+                2.116309284091005,
+                2.2802178610996306
+              ],
+              "heading_rmse_deg": [
+                0.30371982102016193,
+                0.886810478502173,
+                1.2652931184986165
+              ]
+            },
+            "excitation_nn": {
+              "samples": 4195,
+              "replay_starts": 979,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.44498200963118656,
+              "predicted_forward_residual_mm_s": -8.77581099632073,
+              "mean_signed_forward_error_mm_s": -9.220793005951919,
+              "one_step_residual_rmse": [
+                0.03448645165616179,
+                0.004374065755023613,
+                0.13206305448870698
+              ],
+              "position_rmse_mm": [
+                1.147957372967207,
+                2.9984051646420222,
+                5.795883660610009
+              ],
+              "heading_rmse_deg": [
+                0.24775869883644933,
+                1.3689897289843556,
+                3.171087886976678
+              ]
+            },
+            "tracking_nn": {
+              "samples": 4195,
+              "replay_starts": 979,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "measured_forward_residual_mm_s": 0.44498200963118656,
+              "predicted_forward_residual_mm_s": 1.3311797320100178,
+              "mean_signed_forward_error_mm_s": 0.8861977223788315,
+              "one_step_residual_rmse": [
+                0.031688627521577986,
+                0.004401927935998292,
+                0.15279767507280528
+              ],
+              "position_rmse_mm": [
+                1.0495770082313263,
+                1.6872495257787044,
+                2.63597733310594
+              ],
+              "heading_rmse_deg": [
+                0.28027291416030276,
+                1.6533586176751074,
+                2.860041341340076
+              ]
+            },
+            "combined_nn": {
+              "mean_signed_forward_error_mm_s": -5.172205356006986,
+              "one_step_residual_rmse": [
+                0.03340404043323694,
+                0.004381398495615572,
+                0.13406175635723067
+              ],
+              "replay_starts": 979,
+              "horizons_steps": [
+                1,
+                6,
+                15
+              ],
+              "position_rmse_mm": [
+                1.1091054758654717,
+                2.389888638212529,
+                3.782179002281827
+              ],
+              "heading_rmse_deg": [
+                0.25272213077962186,
+                1.3789137566033567,
+                2.611163484695362
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "validation_description": "Separate fits hold out the whole evaluation run. Scored data excludes transients. Open-loop predictions use the same recorded effective commands at horizons of 1, 6 and 15 steps.",
+  "combined_nn_validation_source": "models/queue_history6_excitation_tracking/train_report.json"
+}

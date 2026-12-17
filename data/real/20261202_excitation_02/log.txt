@@ -1,0 +1,21 @@
+/usr/local/lib/python3.10/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[INFO] [1796393823.626557256] [robotarium]: Initializing 3 robots to initial conditions...
+[INFO] [1796393844.880552111] [robotarium]: At initial conditions... Starting Experiment
+[INFO] [1796393845.387580568] [robotarium]: Starting Experiment
+= Excitation experiment =
+CONFIG_JSON {"n_robots": 3, "duration_s": 180.0, "seed": 1109848094, "use_barrier": true, "local_sim": false, "dt": 0.033, "script": "excitation", "initial_poses": [[-1.0, 0.0, 1.0], [0.0, 0.0, 0.0], [1.671351584863202, -1.9112360101360015, 0.04985437700176565]]}
+[step     0/5454] elapsed=0.0s
+[step   500/5454] elapsed=16.9s
+[step  1000/5454] elapsed=33.6s
+[step  1500/5454] elapsed=50.3s
+[step  2000/5454] elapsed=66.9s
+[step  2500/5454] elapsed=83.7s
+[step  3000/5454] elapsed=100.3s
+[step  3500/5454] elapsed=117.0s
+[step  4000/5454] elapsed=133.7s
+[step  4500/5454] elapsed=150.4s
+[step  5000/5454] elapsed=167.0s
+
+= EXPERIMENT COMPLETE =
+steps=5454 wall=182.1s saved=['cmd', 'cmd_raw', 'encoders', 'mode', 'poses', 't_wall', 'config']

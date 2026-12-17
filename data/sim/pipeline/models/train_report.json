@@ -1,0 +1,55 @@
+{
+  "runs": [
+    "/Users/nikola.rogers/Documents/Georgia Tech/Fall 2026/AE 8803/AE-8803-Final-Project/data/sim/pipeline/exc_s1",
+    "/Users/nikola.rogers/Documents/Georgia Tech/Fall 2026/AE 8803/AE-8803-Final-Project/data/sim/pipeline/exc_s2",
+    "/Users/nikola.rogers/Documents/Georgia Tech/Fall 2026/AE 8803/AE-8803-Final-Project/data/sim/pipeline/exc_s3"
+  ],
+  "val_runs": [
+    "/Users/nikola.rogers/Documents/Georgia Tech/Fall 2026/AE 8803/AE-8803-Final-Project/data/sim/pipeline/exc_s3"
+  ],
+  "n_train": 27907,
+  "n_val": 13864,
+  "targets": [
+    "r_forward",
+    "r_lateral",
+    "r_heading"
+  ],
+  "created": "2026-11-25 02:20",
+  "models": {
+    "nominal": {
+      "val_rmse": [
+        0.03451328215757567,
+        0.021409508759211604,
+        0.34766322338897154
+      ]
+    },
+    "gp": {
+      "val_rmse": [
+        0.022714825121720003,
+        0.021270426265672614,
+        0.14487271473770422
+      ],
+      "val_r2": [
+        0.5317816976908201,
+        0.012726882828402064,
+        0.8262852355201612
+      ],
+      "path": "/Users/nikola.rogers/Documents/Georgia Tech/Fall 2026/AE 8803/AE-8803-Final-Project/data/sim/pipeline/models/gp.npz",
+      "refit_on_all": true
+    },
+    "nn": {
+      "val_rmse": [
+        0.0218271791412964,
+        0.02127740430821748,
+        0.14215292420411255
+      ],
+      "val_r2": [
+        0.567660599096014,
+        0.012079000761464953,
+        0.8327465322395005
+      ],
+      "path": "/Users/nikola.rogers/Documents/Georgia Tech/Fall 2026/AE 8803/AE-8803-Final-Project/data/sim/pipeline/models/nn.npz",
+      "refit_on_all": true
+    }
+  }
+}

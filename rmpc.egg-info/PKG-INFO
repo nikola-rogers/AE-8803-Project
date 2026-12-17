@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: rmpc
+Version: 0.1.0
+Summary: Residual-corrected MPC for GRITSBots (AE 8803 final project)
+Dynamic: summary

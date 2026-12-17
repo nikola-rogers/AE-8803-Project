@@ -1,0 +1,7 @@
+robot,controller,samples,time_matched_rms_mm,signed_normal_rms_mm,closest_point_rms_mm,closest_point_p95_mm,closest_point_max_mm
+0,Nominal MPC,1960,0.984,0.606,0.606,1.16,1.876
+0,NN residual MPC,980,0.829,0.505,0.505,0.966,1.462
+1,Nominal MPC,1404,1.225,0.81,0.812,1.403,1.886
+1,NN residual MPC,702,1.048,0.452,0.453,0.923,1.615
+2,Nominal MPC,3740,1.176,0.481,0.481,0.928,1.859
+2,NN residual MPC,1870,1.389,0.92,0.919,1.433,2.113

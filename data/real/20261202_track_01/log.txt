@@ -1,0 +1,36 @@
+/usr/local/lib/python3.10/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[INFO] [1796395313.187554653] [robotarium]: Initializing 3 robots to initial conditions...
+[INFO] [1796395336.945438906] [robotarium]: At initial conditions... Starting Experiment
+[INFO] [1796395337.451244430] [robotarium]: Starting Experiment
+models loaded: ['gp', 'nn']
+= Tracking experiment =
+CONFIG_JSON {"robots": [{"slot": 0, "kind": "circle", "speed": "mid"}, {"slot": 1, "kind": "circle", "speed": "fast"}, {"slot": 2, "kind": "figure8", "speed": "fast"}], "schedule": ["nominal", "gp", "nn", "nominal"], "laps_per_segment": 2, "warmup_s": 10.0, "warmup_controller": "nominal", "settle_s": 2.0, "horizon": 15, "backend": "sqp", "use_barrier": true, "local_sim": true, "dt": 0.033, "script": "tracking", "schedule_run": ["nominal", "gp", "nn", "nominal"], "skipped": [], "ref_names": ["circle_r0.30_v0.11", "circle_r0.30_v0.15", "fig8_a0.75_b0.30_v0.13"], "seg_len": [1040, 762, 1930], "n_steps": 8023, "est_duration_s": 264.8}
+[step     0/8023] modes=['nominal', 'nominal', 'nominal'] solve_ms(avg)=1.1 elapsed=0.0s
+[step   500/8023] modes=['nominal', 'nominal', 'nominal'] solve_ms(avg)=1.4 elapsed=16.7s
+[step  1000/8023] modes=['nominal', 'nominal', 'nominal'] solve_ms(avg)=1.4 elapsed=33.4s
+[step  1500/8023] modes=['gp', 'gp', 'nominal'] solve_ms(avg)=11.0 elapsed=63.6s
+[step  2000/8023] modes=['gp', 'nn', 'nominal'] solve_ms(avg)=12.3 elapsed=94.5s
+[step  2500/8023] modes=['nn', 'nn', 'gp'] solve_ms(avg)=11.8 elapsed=125.0s
+[step  3000/8023] modes=['nn', 'nominal', 'gp'] solve_ms(avg)=9.8 elapsed=152.6s
+[step  3500/8023] modes=['nominal', 'stopped', 'gp'] solve_ms(avg)=10.9 elapsed=180.1s
+[step  4000/8023] modes=['nominal', 'stopped', 'gp'] solve_ms(avg)=13.9 elapsed=207.2s
+[step  4500/8023] modes=['stopped', 'stopped', 'nn'] solve_ms(avg)=5.6 elapsed=227.1s
+[step  5000/8023] modes=['stopped', 'stopped', 'nn'] solve_ms(avg)=2.0 elapsed=243.7s
+[step  5500/8023] modes=['stopped', 'stopped', 'nn'] solve_ms(avg)=2.1 elapsed=260.4s
+[step  6000/8023] modes=['stopped', 'stopped', 'nn'] solve_ms(avg)=2.2 elapsed=277.1s
+
+= EXPERIMENT COMPLETE =
+steps=6419 wall=291.0s saved=['cmd', 'cmd_raw', 'encoders', 'mode', 'poses', 'ref_u', 'ref_x', 'solve_ms', 'solve_ok', 't_wall', 'transient', 'config']
+Traceback (most recent call last):
+  File "/user_data/main.py", line 1365, in <module>
+    main()
+  File "/user_data/main.py", line 1361, in main
+    run_tracking(cfg, models=models, robotarium_cls=cls, out_dir=os.environ.get("RMPC_OUT", "."))
+  File "/user_data/main.py", line 1273, in run_tracking
+    r.step()
+  File "/usr/local/lib/python3.10/dist-packages/rps/robotarium.py", line 417, in step
+    self._wait_for_next_step()
+  File "/usr/local/lib/python3.10/dist-packages/rps/robotarium.py", line 574, in _wait_for_next_step
+    while time.time() - self.last_step_time < STEP_TIMEOUT:
+KeyboardInterrupt

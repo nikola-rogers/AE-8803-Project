@@ -1,0 +1,279 @@
+{
+  "model": "models/queue_history6_excitation_tracking/nn.npz",
+  "sha256": "8532c997117b912fd7d43562c63098f4b905699df1eb37e230a463f85c2cfab7",
+  "samples": 57519,
+  "targets": [
+    "r_forward",
+    "r_lateral",
+    "r_heading"
+  ],
+  "seed": 0,
+  "hidden_layers": [
+    32,
+    32
+  ],
+  "delay_steps": 6,
+  "command_history": 6,
+  "model_step_s": 0.033,
+  "timing_relative_tolerance": 0.25,
+  "command_modification_tolerance": 0.0001,
+  "training_selection": {
+    "weighting": "uniform by sample",
+    "tracking_stopped_rows_excluded": true,
+    "tracking_transient_rows_included": true,
+    "gp_exclusion": "all robots, inclusive from step k-12 through k+1 for tracking rows",
+    "older_hardware_logs": "Robotarium server startup messages confirmed hardware despite local_sim metadata; the run without cmd_raw uses the recorded delivered commands"
+  },
+  "sources": [
+    {
+      "run": "data/real/20261130_excitation_01",
+      "kind": "excitation",
+      "samples": 14370,
+      "samples_by_robot": [
+        4774,
+        4798,
+        4798
+      ],
+      "candidate_rows_overlapping_gp": 0,
+      "cmd_raw_available": true,
+      "reported_local_sim": false
+    },
+    {
+      "run": "data/real/20261202_excitation_01",
+      "kind": "excitation",
+      "samples": 13155,
+      "samples_by_robot": [
+        4395,
+        4395,
+        4365
+      ],
+      "candidate_rows_overlapping_gp": 0,
+      "cmd_raw_available": true,
+      "reported_local_sim": false
+    },
+    {
+      "run": "data/real/20261202_excitation_02",
+      "kind": "excitation",
+      "samples": 15444,
+      "samples_by_robot": [
+        5149,
+        5148,
+        5147
+      ],
+      "candidate_rows_overlapping_gp": 0,
+      "cmd_raw_available": true,
+      "reported_local_sim": false
+    },
+    {
+      "run": "data/real/20261202_track_01",
+      "kind": "tracking",
+      "samples": 4428,
+      "samples_by_robot": [
+        1041,
+        844,
+        2543
+      ],
+      "candidate_rows_overlapping_gp": 132,
+      "cmd_raw_available": false,
+      "reported_local_sim": true
+    },
+    {
+      "run": "data/real/20261204_track_01",
+      "kind": "tracking",
+      "samples": 1309,
+      "samples_by_robot": [
+        424,
+        194,
+        691
+      ],
+      "candidate_rows_overlapping_gp": 1,
+      "cmd_raw_available": true,
+      "reported_local_sim": true
+    },
+    {
+      "run": "data/real/20261204_track_02",
+      "kind": "tracking",
+      "samples": 2005,
+      "samples_by_robot": [
+        2005
+      ],
+      "candidate_rows_overlapping_gp": 0,
+      "cmd_raw_available": true,
+      "reported_local_sim": false
+    },
+    {
+      "run": "data/real/20261205_track_01",
+      "kind": "tracking",
+      "samples": 6808,
+      "samples_by_robot": [
+        1242,
+        957,
+        4609
+      ],
+      "candidate_rows_overlapping_gp": 3,
+      "cmd_raw_available": true,
+      "reported_local_sim": false
+    }
+  ],
+  "validation": {
+    "20261204_track_02": {
+      "train_samples": 55514,
+      "robot_index": 0,
+      "scored_samples": 1807,
+      "scores": {
+        "nominal": {
+          "mean_signed_forward_error_mm_s": -0.9516345397961745,
+          "one_step_residual_rmse": [
+            0.03591643726576229,
+            0.0048115735365353565,
+            0.11987542354405142
+          ],
+          "replay_starts": 418,
+          "horizons_steps": [
+            1,
+            6,
+            15
+          ],
+          "position_rmse_mm": [
+            1.1506479655384818,
+            1.651808286845208,
+            2.0280418899780925
+          ],
+          "heading_rmse_deg": [
+            0.22775397193833327,
+            0.48427872419240897,
+            0.6902630239757293
+          ]
+        },
+        "excitation_nn": {
+          "mean_signed_forward_error_mm_s": -10.844133720104441,
+          "one_step_residual_rmse": [
+            0.03396274375044323,
+            0.004569590091512397,
+            0.12151307540270084
+          ],
+          "replay_starts": 418,
+          "horizons_steps": [
+            1,
+            6,
+            15
+          ],
+          "position_rmse_mm": [
+            1.0931882401901172,
+            2.6260376345721346,
+            5.374877884040239
+          ],
+          "heading_rmse_deg": [
+            0.22707994410734927,
+            0.6693509370806966,
+            1.2076863877558652
+          ]
+        },
+        "combined_nn": {
+          "mean_signed_forward_error_mm_s": -6.965764548762156,
+          "one_step_residual_rmse": [
+            0.03268851751303827,
+            0.004586934332742208,
+            0.12223911376842299
+          ],
+          "replay_starts": 418,
+          "horizons_steps": [
+            1,
+            6,
+            15
+          ],
+          "position_rmse_mm": [
+            1.0513238470160735,
+            2.1261761968350643,
+            3.9910979544719423
+          ],
+          "heading_rmse_deg": [
+            0.2242449150394442,
+            0.7325061354464258,
+            1.1797210874329478
+          ]
+        }
+      }
+    },
+    "20261205_track_01": {
+      "train_samples": 50711,
+      "robot_index": 2,
+      "scored_samples": 4195,
+      "scores": {
+        "nominal": {
+          "mean_signed_forward_error_mm_s": -0.44498200963118656,
+          "one_step_residual_rmse": [
+            0.03720582789266253,
+            0.004587087002884221,
+            0.16356635861013824
+          ],
+          "replay_starts": 979,
+          "horizons_steps": [
+            1,
+            6,
+            15
+          ],
+          "position_rmse_mm": [
+            1.2247060596092032,
+            2.116309284091005,
+            2.2802178610996306
+          ],
+          "heading_rmse_deg": [
+            0.30371982102016193,
+            0.886810478502173,
+            1.2652931184986165
+          ]
+        },
+        "excitation_nn": {
+          "mean_signed_forward_error_mm_s": -9.220793005951919,
+          "one_step_residual_rmse": [
+            0.03448645165616179,
+            0.004374065755023613,
+            0.13206305448870698
+          ],
+          "replay_starts": 979,
+          "horizons_steps": [
+            1,
+            6,
+            15
+          ],
+          "position_rmse_mm": [
+            1.147957372967207,
+            2.9984051646420222,
+            5.795883660610009
+          ],
+          "heading_rmse_deg": [
+            0.24775869883644933,
+            1.3689897289843556,
+            3.171087886976678
+          ]
+        },
+        "combined_nn": {
+          "mean_signed_forward_error_mm_s": -5.172205356006986,
+          "one_step_residual_rmse": [
+            0.03340404043323694,
+            0.004381398495615572,
+            0.13406175635723067
+          ],
+          "replay_starts": 979,
+          "horizons_steps": [
+            1,
+            6,
+            15
+          ],
+          "position_rmse_mm": [
+            1.1091054758654717,
+            2.389888638212529,
+            3.782179002281827
+          ],
+          "heading_rmse_deg": [
+            0.25272213077962186,
+            1.3789137566033567,
+            2.611163484695362
+          ]
+        }
+      }
+    }
+  },
+  "validation_description": "Separate leave-one-run-out fits on the remaining logs, scored on the held-out fast figure eight after transients. Same GP-free filter for train and evaluation. Open-loop replay uses the logged effective commands and starts every fourth eligible step."
+}
